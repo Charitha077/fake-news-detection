@@ -1,0 +1,118 @@
+Zip Structure:
+Data_merge folder has the following files:
+Fake.csv
+True.csv
+test.tsv
+train.tsv
+valid.tsv
+All the above files are merged into a single CSV file named merged_fake_news_dataset.csv.
+
+
+Documentation folder contains the Documentaion of this project
+
+
+Images folder contains the images used in the documentation:
+Dataset.png
+Fake.png
+Real.png
+Logistic Regression.txt: This file contains the details of the Logistic Regression model evaluation metrics achieved in this project.
+
+
+
+Implementation folder contains the implementation of the project:
+📰 Fake News Detection using Logistic Regression
+📌 Overview
+This project is a Fake News Detection system built with Python, Machine Learning, and Flask.
+It uses TF-IDF vectorization and Logistic Regression to classify news articles as Fake News or Real News based on their textual content.
+The model is trained on a combined dataset of fake and real news articles, and the web interface allows users to input text for instant predictions.
+
+
+🚀 Features
+Text Classification — Detects whether news is Real or Fake.
+Machine Learning Backend — Trained using Logistic Regression with TF-IDF features.
+Web Interface — Simple and interactive Flask-based UI.
+Confidence Score — Displays prediction confidence as a percentage.
+Preprocessing — Removes missing values, converts text to lowercase, and removes stopwords.
+
+
+🛠️ Tech Stack
+Language: Python 3
+Framework: Flask
+Machine Learning: scikit-learn
+Text Processing: TF-IDF Vectorizer (scikit-learn)
+Data Handling: pandas
+Other Libraries: NLTK for stopwords
+
+
+📂 Project Structure
+├── model.py               # Trains and saves the ML model & vectorizer
+├── app.py                 # Flask application for prediction
+├── requirements.txt       # Python dependencies
+├── tfidf_vectorizer.pkl   # Saved TF-IDF vectorizer
+├── logistic_model.pkl     # Trained Logistic Regression model
+├── merged_fake_news_dataset.csv  # Dataset file (not included here)
+
+
+📊 Dataset
+Name: merged_fake_news_dataset.csv
+Description: Contains labeled fake and real news articles.
+Target Column: binary_label → 1 for Real News, 0 for Fake News.
+Preprocessing Steps:
+Dropped rows with missing text or labels.
+Converted all text to lowercase.
+Removed punctuation, numbers, and stopwords.
+Filtered invalid labels.
+
+
+🧠 Model Details
+Algorithm: Logistic Regression
+Vectorization: TF-IDF (Term Frequency - Inverse Document Frequency)
+Why Logistic Regression?
+Well-suited for binary classification tasks.
+Fast and interpretable.
+Works effectively with sparse high-dimensional text data.
+Less prone to overfitting compared to complex models like Random Forest when data size is moderate.
+Evaluation Metrics:
+Accuracy
+Precision
+Recall
+F1-score
+
+
+⚙️ Installation
+1 Clone the repository
+git clone https://github.com/Charitha077/fake-news-detection.git
+cd fake-news-detection
+
+2 Install dependencies
+pip install -r requirements.txt
+
+3 Add your dataset
+Place your dataset file as:
+merged_fake_news_dataset.csv 
+
+4 Train the model
+python logistic_model.py 
+This saves the tfidf_vectorizer.pkl and logistic_model.pkl files.
+
+5 Run the Flask app
+python app.py
+
+6 Open in browser
+Go to:
+http://127.0.0.1:5000/
+
+🖥️ Usage
+Enter any news text into the provided text box.
+Click Predict.
+The app will display whether the news is Fake or Real along with the confidence score.
+
+📌 Example Output
+Prediction: Real News
+Confidence: 92.35%
+
+🔮 Future Improvements
+Use advanced NLP models like BERT for better accuracy.
+Add API endpoint for programmatic access.
+Deploy the app to cloud platforms like Heroku or Render.
+Support multiple languages.
